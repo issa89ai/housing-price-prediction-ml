@@ -1,194 +1,115 @@
-📌 Housing Price Prediction Project
+# 🏠 Housing Price Prediction — Machine Learning Project
 
-📊 Overview
+## 📊 Overview
 
+This project builds a machine learning pipeline to predict house prices using the **California Housing dataset**. The workflow covers data preprocessing, feature engineering, exploratory data analysis, model training, and hyperparameter optimization using ensemble learning techniques.
 
+---
 
-This project builds a machine learning pipeline to predict house prices using the California Housing dataset. The workflow includes data preprocessing, feature engineering, model training, and performance optimization using ensemble learning techniques.
+## 🧹 Data Preprocessing
 
+- Checked dataset structure and statistics
+- Handled missing values using **median imputation**
+- Converted categorical variable (`ocean_proximity`) using **One-Hot Encoding**
+- Scaled numerical features using **StandardScaler**
 
+---
 
-🧹 Data Preprocessing
-
-Checked dataset structure and statistics
-
-Handled missing values using median imputation
-
-Converted categorical variable (ocean\_proximity) using One-Hot Encoding
-
-Scaled numerical features using StandardScaler
-
-🧠 Feature Engineering
-
-
+## 🧠 Feature Engineering
 
 Created more meaningful features from raw data:
+- `rooms_per_household`
+- `bedrooms_per_room`
+- `population_per_household`
 
+Removed redundant features: `total_rooms`, `total_bedrooms`, `population`
 
+---
 
-rooms\_per\_household
+## 📈 Exploratory Data Analysis
 
-bedrooms\_per\_room
+- Visualized feature distributions using histograms
+- Built a correlation matrix to identify relationships
+- Key finding: `median_income` is strongly correlated with house price
 
-population\_per\_household
+---
 
+## 🤖 Models Implemented
 
+### 1. Random Forest Regressor
+- Ensemble model using multiple decision trees
+- Hyperparameter tuning using GridSearchCV
+- **Best RMSE: 49,219**
 
-Removed redundant features:
+### 2. Gradient Boosting Regressor (Initial)
+- Sequential learning model improving errors step-by-step
+- **Initial RMSE: 50,253**
 
+### 3. Tuned Gradient Boosting Regressor ✅ Best
+- GridSearchCV with: `n_estimators=[100,200,300]`, `learning_rate=[0.03,0.05,0.1]`, `max_depth=[2,3,4]`, `min_samples_split=[2,5]`
+- **Best Parameters:** `learning_rate=0.1`, `max_depth=4`, `min_samples_split=5`, `n_estimators=300`
+- **Final RMSE: 46,770** ✅
 
+---
 
-total\_rooms
+## 📊 Model Comparison
 
-total\_bedrooms
+| Model | RMSE |
+|---|---|
+| Random Forest | 49,219 |
+| Gradient Boosting (initial) | 50,253 |
+| Gradient Boosting (tuned) | **46,770 ✅ BEST** |
 
-population
+---
 
-📈 Exploratory Data Analysis
+## 🔍 Key Insights
 
-Visualized feature distributions using histograms
+- `median_income` is the most important feature for price prediction
+- Location (`ocean_proximity`) significantly impacts price
+- Feature engineering improved model performance
+- Tuned Gradient Boosting outperformed Random Forest
 
-Built correlation matrix to identify relationships
+---
 
-Found that:
+## 📂 Project Structure
 
-median\_income is strongly correlated with house price
+```
+housing-price-prediction-ml/
+├── Housing_ML.ipynb      # Main notebook with full pipeline
+├── housing.csv           # California Housing dataset
+├── requirements.txt      # Required Python libraries
+└── Readme.md
+```
 
-Several features were redundant (multicollinearity)
+---
 
-🤖 Models Implemented
+## ⚙️ How to Run
 
+```bash
+pip install -r requirements.txt
+jupyter notebook Housing_ML.ipynb
+```
 
-1️⃣ Random Forest Regressor
+---
 
-Ensemble model using multiple decision trees
+## 💡 Future Improvements
 
-Hyperparameter tuning using GridSearchCV
+- Try advanced models (XGBoost, LightGBM)
+- Perform feature selection based on importance scores
+- Deploy model as a Streamlit web app
+- Add cross-validation visualization
 
+---
 
+## 👤 Author
 
-👉 Best RMSE:
+**Ahmad Issa**  
+Bishop's University  
+Department of Computer Science
 
+---
 
-
-49219.27
-
-
-2️⃣ Gradient Boosting Regressor (Initial)
-
-Sequential learning model improving errors step-by-step
-
-
-
-👉 Initial RMSE:
-
-
-
-50253.31
-
-
-3️⃣ Tuned Gradient Boosting Regressor ✅
-
-
-
-Applied GridSearchCV with parameters:
-
-
-
-n\_estimators: \[100, 200, 300]
-
-learning\_rate: \[0.03, 0.05, 0.1]
-
-max\_depth: \[2, 3, 4]
-
-min\_samples\_split: \[2, 5]
-
-
-
-👉 Best Parameters Found:
-
-
-
-learning\_rate = 0.1
-
-max\_depth = 4
-
-min\_samples\_split = 5
-
-n\_estimators = 300
-
-
-
-👉 Final Optimized RMSE:
-
-
-
-46770.02
-
-
-📊 Model Comparison
-
-Model	RMSE
-
-Random Forest	49,219
-
-Gradient Boosting (initial)	50,253
-
-Gradient Boosting (tuned)	46,770 ✅ BEST
-
-
-🔍 Key Insights
-
-median\_income is the most important feature
-
-Location (ocean proximity) significantly impacts price
-
-Feature engineering improved model performance
-
-Gradient Boosting outperformed Random Forest after tuning
-
-
-🚀 Conclusion
-
-
-
-The optimized Gradient Boosting model achieved the best performance with an RMSE of 46,770, outperforming Random Forest. This demonstrates the importance of hyperparameter tuning and model selection in machine learning workflows.
-
-
-
-📁 Project Structure
-
-housing-ml-project/
-
-│
-
-├── housing\_price\_prediction.ipynb
-
-├── housing.csv
-
-├── README.md
-
-├── requirements.txt
-
-
-⚙️ Requirements
-
-pandas
-
-numpy
-
-scikit-learn
-
-matplotlib
-
-
-💡 Future Improvements
-
-Try advanced models (XGBoost, LightGBM)
-
-Perform feature selection based on importance
-
-Deploy model as a web app (Streamlit)
-
-Add cross-validation visualization
-
+**Ahmad Issa**  
+Master's Student in Computer Science  
+Bishop's University  
+Student ID: 002230777
