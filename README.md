@@ -1,13 +1,13 @@
 # 🏠 Housing Price Prediction — Machine Learning Project
 
-## 📊 Overview
+> Note: this is the exploratory modeling notebook (feature engineering, model comparison). For the deployed FastAPI/Streamlit app version, see [ml-house-price-deployment](https://github.com/issa89ai/ml-house-price-deployment).
 
+## 📊 Overview
 This project builds a machine learning pipeline to predict house prices using the **California Housing dataset**. The workflow covers data preprocessing, feature engineering, exploratory data analysis, model training, and hyperparameter optimization using ensemble learning techniques.
 
 ---
 
 ## 🧹 Data Preprocessing
-
 - Checked dataset structure and statistics
 - Handled missing values using **median imputation**
 - Converted categorical variable (`ocean_proximity`) using **One-Hot Encoding**
@@ -16,7 +16,6 @@ This project builds a machine learning pipeline to predict house prices using th
 ---
 
 ## 🧠 Feature Engineering
-
 Created more meaningful features from raw data:
 - `rooms_per_household`
 - `bedrooms_per_room`
@@ -27,7 +26,6 @@ Removed redundant features: `total_rooms`, `total_bedrooms`, `population`
 ---
 
 ## 📈 Exploratory Data Analysis
-
 - Visualized feature distributions using histograms
 - Built a correlation matrix to identify relationships
 - Key finding: `median_income` is strongly correlated with house price
@@ -53,7 +51,6 @@ Removed redundant features: `total_rooms`, `total_bedrooms`, `population`
 ---
 
 ## 📊 Model Comparison
-
 | Model | RMSE |
 |---|---|
 | Random Forest | 49,219 |
@@ -63,7 +60,6 @@ Removed redundant features: `total_rooms`, `total_bedrooms`, `population`
 ---
 
 ## 🔍 Key Insights
-
 - `median_income` is the most important feature for price prediction
 - Location (`ocean_proximity`) significantly impacts price
 - Feature engineering improved model performance
@@ -72,19 +68,15 @@ Removed redundant features: `total_rooms`, `total_bedrooms`, `population`
 ---
 
 ## 📂 Project Structure
-
-```
 housing-price-prediction-ml/
 ├── Housing_ML.ipynb      # Main notebook with full pipeline
 ├── housing.csv           # California Housing dataset
 ├── requirements.txt      # Required Python libraries
-└── Readme.md
-```
+└── README.md
 
 ---
 
 ## ⚙️ How to Run
-
 ```bash
 pip install -r requirements.txt
 jupyter notebook Housing_ML.ipynb
@@ -93,7 +85,6 @@ jupyter notebook Housing_ML.ipynb
 ---
 
 ## 💡 Future Improvements
-
 - Try advanced models (XGBoost, LightGBM)
 - Perform feature selection based on importance scores
 - Deploy model as a Streamlit web app
@@ -102,7 +93,6 @@ jupyter notebook Housing_ML.ipynb
 ---
 
 ## 👤 Author
-
 **Ahmad Issa**  
 Machine Learning Engineer | AI & Data Science  
 [GitHub](https://github.com/issa89ai) · [LinkedIn](https://linkedin.com/in/ahmadissa)
